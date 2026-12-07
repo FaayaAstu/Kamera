@@ -15,6 +15,7 @@ import com.kashif.cameraK.focus.FocusPoint
 import com.kashif.cameraK.focus.TapFocusResult
 import com.kashif.cameraK.motion.CameraMotionState
 import com.kashif.cameraK.motion.DesktopCameraMotionTracker
+import com.kashif.cameraK.pro.ManualExposure
 import com.kashif.cameraK.pro.ProCameraSettings
 import com.kashif.cameraK.pro.ProCameraState
 import com.kashif.cameraK.pro.validated
@@ -64,6 +65,9 @@ actual class CameraController(
     actual val proCameraState: StateFlow<ProCameraState> = mutableProState.asStateFlow()
     actual suspend fun applyProCameraSettings(settings: ProCameraSettings): ProCameraSettings =
         settings.validated(mutableProState.value.capabilities)
+
+    // Webcams through JavaCV report no sensor exposure.
+    actual fun currentExposure(): ManualExposure? = null
 
     actual fun startMotionTracking(intervalMs: Int) = motionTracker.start(intervalMs)
     actual fun stopMotionTracking() = motionTracker.stop()

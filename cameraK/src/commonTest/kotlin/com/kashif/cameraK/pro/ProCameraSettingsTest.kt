@@ -3,6 +3,7 @@ package com.kashif.cameraK.pro
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNull
 
 class ProCameraSettingsTest {
     private val capabilities = ProCameraCapabilities(
@@ -59,5 +60,22 @@ class ProCameraSettingsTest {
         assertFailsWith<UnsupportedOperationException> {
             ProCameraSettings(exposureCompensationEv = 1f).validated(fixedLens)
         }
+    }
+
+    @Test
+    fun reportedExposureKeepsRealReadingsAndRoundsIso() {
+        assertEquals(ManualExposure(320, 10_000_000L), reportedExposure(320, 10_000_000L))
+        // iOS reports ISO as a float and the duration as seconds scaled to nanoseconds.
+        assertEquals(ManualExposure(33, 8_333_333L), reportedExposure(32.6f, 8_333_333.4))
+    }
+
+    @Test
+    fun reportedExposureRejectsMissingOrInvalidReadings() {
+        assertNull(reportedExposure(null, 10_000_000L))
+        assertNull(reportedExposure(320, null))
+        assertNull(reportedExposure(0, 10_000_000L))
+        assertNull(reportedExposure(320, -1L))
+        // An invalid CMTime converts to NaN seconds before the first frame.
+        assertNull(reportedExposure(320f, Double.NaN))
     }
 }

@@ -39,6 +39,17 @@ data class ProCameraState(
     val errorMessage: String? = null,
 )
 
+/**
+ * A sensor exposure as a camera reported it, or null when either half is missing or not a real
+ * exposure (zero, negative, NaN): some devices leave a capture result's keys out, and iOS reports an
+ * invalid duration before the first frame.
+ */
+internal fun reportedExposure(iso: Number?, exposureTimeNs: Number?): ManualExposure? {
+    val isoValue = iso?.toDouble()?.takeIf { it.isFinite() && it >= 1.0 } ?: return null
+    val timeValue = exposureTimeNs?.toDouble()?.takeIf { it.isFinite() && it >= 1.0 } ?: return null
+    return ManualExposure(isoValue.roundToInt(), timeValue.toLong())
+}
+
 internal val ProCameraSettings.applicationTimeoutMs: Long
     get() = 5000L + (manualExposure?.exposureTimeNs ?: 0L) / 1_000_000L
 

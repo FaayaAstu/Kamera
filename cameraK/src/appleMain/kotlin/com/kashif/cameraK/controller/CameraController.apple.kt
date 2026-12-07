@@ -16,8 +16,10 @@ import com.kashif.cameraK.focus.TapFocusResult
 import com.kashif.cameraK.motion.AppleCameraMotionTracker
 import com.kashif.cameraK.motion.CameraMotionState
 import com.kashif.cameraK.pro.AppleProCameraControls
+import com.kashif.cameraK.pro.ManualExposure
 import com.kashif.cameraK.pro.ProCameraSettings
 import com.kashif.cameraK.pro.ProCameraState
+import com.kashif.cameraK.pro.reportedExposure
 import com.kashif.cameraK.result.ImageCaptureResult
 import com.kashif.cameraK.utils.CameraKLogger
 import com.kashif.cameraK.utils.MemoryManager
@@ -53,6 +55,9 @@ import platform.AVFoundation.AVCaptureVideoOrientationLandscapeRight
 import platform.AVFoundation.AVCaptureVideoOrientationPortrait
 import platform.AVFoundation.AVCaptureVideoOrientationPortraitUpsideDown
 import platform.AVFoundation.AVMediaTypeAudio
+import platform.AVFoundation.ISO
+import platform.AVFoundation.exposureDuration
+import platform.CoreMedia.CMTimeGetSeconds
 import platform.Foundation.NSData
 import platform.Foundation.NSDate
 import platform.Foundation.NSFileManager
@@ -91,6 +96,12 @@ actual class CameraController(
     actual val motionState: StateFlow<CameraMotionState> = motionTracker.state
     private val proControls = AppleProCameraControls()
     actual val proCameraState: StateFlow<ProCameraState> = proControls.state
+
+    // AVCaptureDevice keeps ISO and exposureDuration current in every exposure mode, so read them live.
+    @OptIn(ExperimentalForeignApi::class)
+    actual fun currentExposure(): ManualExposure? = customCameraController.getCurrentCamera()?.let { device ->
+        reportedExposure(device.ISO, CMTimeGetSeconds(device.exposureDuration) * 1_000_000_000.0)
+    }
     private val tapFocus = AppleTapFocus()
 
     actual suspend fun focusAt(point: FocusPoint): TapFocusResult = withContext(Dispatchers.Main.immediate) {

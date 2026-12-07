@@ -2,7 +2,11 @@ package com.kashif.cameraK.controller
 
 import android.content.Context
 import android.content.pm.PackageManager
+import android.hardware.camera2.CameraCaptureSession
 import android.hardware.camera2.CameraManager
+import android.hardware.camera2.CaptureRequest
+import android.hardware.camera2.CaptureResult
+import android.hardware.camera2.TotalCaptureResult
 import android.os.Environment
 import android.util.Rational
 import android.util.Size
@@ -55,8 +59,10 @@ import com.kashif.cameraK.focus.TapFocusResult
 import com.kashif.cameraK.motion.AndroidCameraMotionTracker
 import com.kashif.cameraK.motion.CameraMotionState
 import com.kashif.cameraK.pro.AndroidProCameraControls
+import com.kashif.cameraK.pro.ManualExposure
 import com.kashif.cameraK.pro.ProCameraSettings
 import com.kashif.cameraK.pro.ProCameraState
+import com.kashif.cameraK.pro.reportedExposure
 import com.kashif.cameraK.pro.validated
 import com.kashif.cameraK.result.ImageCaptureResult
 import com.kashif.cameraK.utils.CameraKLogger
@@ -113,6 +119,23 @@ actual class CameraController(
     private val proSettingsMutex = Mutex()
     private var applyingProSettings = false
     actual val proCameraState: StateFlow<ProCameraState> = proControls.state
+
+    // Written on the camera thread for every preview frame, read on demand by currentExposure().
+    @Volatile
+    private var latestExposure: ManualExposure? = null
+    private val exposureReader = object : CameraCaptureSession.CaptureCallback() {
+        override fun onCaptureCompleted(
+            session: CameraCaptureSession,
+            request: CaptureRequest,
+            result: TotalCaptureResult,
+        ) {
+            val iso = result.get(CaptureResult.SENSOR_SENSITIVITY)
+            val exposureTimeNs = result.get(CaptureResult.SENSOR_EXPOSURE_TIME)
+            reportedExposure(iso, exposureTimeNs)?.let { latestExposure = it }
+        }
+    }
+
+    actual fun currentExposure(): ManualExposure? = latestExposure
     private val tapFocus = AndroidTapFocus()
 
     actual suspend fun focusAt(point: FocusPoint): TapFocusResult = withContext(Dispatchers.Main.immediate) {
@@ -237,6 +260,8 @@ actual class CameraController(
     @OptIn(ExperimentalCamera2Interop::class)
     fun bindCamera(previewView: PreviewView, onCameraReady: () -> Unit = {}) {
         cancelTapFocus()
+        // A rebind may switch lenses; never report the previous lens's exposure for the new one.
+        latestExposure = null
         this.previewView = previewView
 
         memoryManager.initialize(context)
@@ -253,7 +278,12 @@ actual class CameraController(
 
                 preview = Preview.Builder()
                     .setResolutionSelector(resolutionSelector)
-                    .apply { pinnedPhysicalId?.let { Camera2Interop.Extender(this).setPhysicalCameraId(it) } }
+                    .apply {
+                        val interop = Camera2Interop.Extender(this)
+                        pinnedPhysicalId?.let { interop.setPhysicalCameraId(it) }
+                        // Each preview frame's result carries the exposure the sensor used.
+                        interop.setSessionCaptureCallback(exposureReader)
+                    }
                     .build()
                     .also {
                         it.setSurfaceProvider(previewView.surfaceProvider)

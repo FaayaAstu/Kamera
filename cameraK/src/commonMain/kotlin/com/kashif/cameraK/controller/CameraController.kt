@@ -12,6 +12,7 @@ import com.kashif.cameraK.enums.TorchMode
 import com.kashif.cameraK.focus.FocusPoint
 import com.kashif.cameraK.focus.TapFocusResult
 import com.kashif.cameraK.motion.CameraMotionState
+import com.kashif.cameraK.pro.ManualExposure
 import com.kashif.cameraK.pro.ProCameraSettings
 import com.kashif.cameraK.pro.ProCameraState
 import com.kashif.cameraK.result.ImageCaptureResult
@@ -29,6 +30,15 @@ expect class CameraController {
 
     /** Validate and apply controls. Call after Ready; throws on unsupported/out-of-range settings. */
     suspend fun applyProCameraSettings(settings: ProCameraSettings): ProCameraSettings
+
+    /**
+     * The ISO and shutter time the sensor is using now: what auto exposure chose while it runs, the
+     * manual values otherwise. Lets a manual control start from where auto exposure was instead of a
+     * fixed default. Null until the bound lens has delivered a frame, or where the platform does not
+     * report it (desktop). ISO may fall outside [ProCameraCapabilities.isoRange] on devices that add
+     * post-sensor gain; clamp before applying it.
+     */
+    fun currentExposure(): ManualExposure?
 
     /**
      * Focus at a normalized point in CameraPreviewView's overlay. Auto exposure also meters there.
