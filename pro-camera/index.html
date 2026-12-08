@@ -1,0 +1,1133 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kotlin Multiplatform Camera SDK">
+      
+      
+        <meta name="author" content="Kashif-E">
+      
+      
+        <link rel="canonical" href="https://kashif-e.github.io/Kamera/pro-camera/">
+      
+      
+      
+      
+      <link rel="icon" href="../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>Faaya pro camera extensions - Kamera</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#faaya-pro-camera-extensions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Kamera" class="md-header__button md-logo" aria-label="Kamera" data-md-component="logo">
+      
+  <img src="../assets/cameraklogo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Kamera
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Faaya pro camera extensions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kashif-e/Kamera" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kashif-e/Kamera
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Kamera" class="md-nav__button md-logo" aria-label="Kamera" data-md-component="logo">
+      
+  <img src="../assets/cameraklogo.png" alt="logo">
+
+    </a>
+    Kamera
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kashif-e/Kamera" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kashif-e/Kamera
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Getting Started
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Getting Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/installation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/quick-start/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quick Start
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Guides
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Guides
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/camera-capture/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Camera Capture
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/flash-and-torch/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Flash and Torch
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/zoom-control/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Zoom Control
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/camera-switching/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Camera Switching
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/video-recording/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Video Recording
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/plugins/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plugins
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    API Reference
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            API Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/state-holder/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CameraKStateHolder
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/controller/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CameraController
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/camera-k-screen/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CameraKScreen
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Examples
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/android/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Android
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contributing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    License
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#manual-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      Manual controls
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#motion-and-angle-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Motion and angle measurement
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sample-and-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sample and verification
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sample and verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#initial-standalone-validation-2026-09-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      Initial standalone validation (2026-09-28)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#faayaverse-toolchain-alignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Faayaverse toolchain alignment
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#android-device-feedback-follow-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      Android device feedback follow-up
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="faaya-pro-camera-extensions">Faaya pro camera extensions<a class="headerlink" href="#faaya-pro-camera-extensions" title="Permanent link">&para;</a></h1>
+<p>This fork is based on upstream Kamera 1.2 plus upstream's fix for the
+<code>kotlinx-coroutines-test</code> runtime dependency leak. Pro camera APIs and motion
+tracking live in <code>cameraK</code>, including Android, iOS and desktop implementations.
+Faayaverse consumes the fork through a local composite build and supplies the
+photo controls and live tilt UI. Native sensor processing remains in this library.</p>
+<h2 id="manual-controls">Manual controls<a class="headerlink" href="#manual-controls" title="Permanent link">&para;</a></h2>
+<p>After the camera is Ready, collect <code>controller.proCameraState</code>. Its capabilities
+describe the currently bound lens. Re-query after a lens change. An unavailable
+range means that control is unsupported; fixed-focus cameras reject manual focus.
+The state reports successfully configured values, not measured sensor results.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">capabilities</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controller</span><span class="p">.</span><span class="na">proCameraState</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">capabilities</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">capabilities</span><span class="p">.</span><span class="na">supportsManualExposure</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">controller</span><span class="p">.</span><span class="na">setFlashMode</span><span class="p">(</span><span class="n">FlashMode</span><span class="p">.</span><span class="na">OFF</span><span class="p">)</span>
+<span class="w">    </span><span class="n">controller</span><span class="p">.</span><span class="na">applyProCameraSettings</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ProCameraSettings</span><span class="p">(</span>
+<span class="w">            </span><span class="n">manualExposure</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ManualExposure</span><span class="p">(</span><span class="n">iso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="n">exposureTimeNs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="n">_000_000</span><span class="p">),</span>
+<span class="w">            </span><span class="n">focusPosition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.5f</span><span class="p">,</span>
+<span class="w">        </span><span class="p">),</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// Restore autofocus / auto exposure and request +1 EV.</span>
+<span class="n">controller</span><span class="p">.</span><span class="na">applyProCameraSettings</span><span class="p">(</span><span class="n">ProCameraSettings</span><span class="p">(</span><span class="n">exposureCompensationEv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1f</span><span class="p">))</span>
+
+<span class="c1">// Fully automatic again.</span>
+<span class="n">controller</span><span class="p">.</span><span class="na">applyProCameraSettings</span><span class="p">(</span><span class="n">ProCameraSettings</span><span class="p">())</span>
+</code></pre></div>
+<p>The values in the example must fit the selected lens's ranges. Check
+<code>supportsManualFocus</code> before setting focusPosition. ISO and shutter are applied
+together; partially automatic ISO/shutter modes are not provided. Focus position
+is normalized: 0 infinity, 1 the nearest supported position, not a distance in metres.
+Android maps this to diopters; iOS maps it to AVFoundation's reversed lensPosition.
+EV is in stops and works only in auto exposure. Android quantizes EV to the
+hardware step and returns the quantized settings. Manual exposure requires flash
+OFF. Torch is a separate control and still requires device validation.</p>
+<p><code>applyProCameraSettings</code> suspends until the native control completion arrives.
+Android budgets five seconds plus the larger of the requested and pending shutter
+durations multiplied by the camera pipeline depth plus one (depth clamped to 1–8).
+This also allows a reset to auto to drain a previous long exposure. iOS budgets
+five seconds plus the requested shutter duration. The API validates values and
+throws for unavailable controls, invalid values or native failures. On a native failure <code>errorMessage</code> is set;
+reapply valid settings before capturing. Control changes are serialized. Avoid
+changing lenses, flash or settings during capture/control updates; lens switches
+are also blocked while recording. Pro settings reset on a new lens. Android
+restores settings when the same lens rebinds for rotation/analyzers/video.</p>
+<p>Android uses Camera2 interop with CameraX 1.5.1. When pro controls are first used
+with SPEED quality, capture switches from ZSL to minimize-latency mode so buffered
+frames from before the setting change are not selected. iOS uses AVFoundation
+custom exposure/focus and forces SPEED photo prioritization for manual exposure,
+as required by Apple's photo pipeline to honor ISO and shutter values. Desktop
+accepts automatic defaults and rejects unsupported manual controls.</p>
+<h2 id="motion-and-angle-measurement">Motion and angle measurement<a class="headerlink" href="#motion-and-angle-measurement" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">controller</span><span class="p">.</span><span class="na">startMotionTracking</span><span class="p">(</span><span class="n">intervalMs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">50</span><span class="p">)</span><span class="w"> </span><span class="c1">// main thread; opt-in</span>
+<span class="n">controller</span><span class="p">.</span><span class="na">motionState</span><span class="p">.</span><span class="na">collect</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">angle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">attitude</span>
+<span class="w">    </span><span class="c1">// angle?.rollDegrees, pitchDegrees, tiltFromHorizontalDegrees</span>
+<span class="w">    </span><span class="c1">// angle?.referenceDeviationDegrees, rotationRateDegreesPerSecond</span>
+<span class="p">}</span>
+
+<span class="n">controller</span><span class="p">.</span><span class="na">calibrateMotion</span><span class="p">()</span><span class="w"> </span><span class="c1">// current gravity direction is reference; false if stale/unavailable</span>
+<span class="n">controller</span><span class="p">.</span><span class="na">clearMotionCalibration</span><span class="p">()</span>
+<span class="n">controller</span><span class="p">.</span><span class="na">stopMotionTracking</span><span class="p">()</span>
+</code></pre></div>
+<p>Use a separate coroutine to collect the flow. The StateHolder also exposes
+<code>proCameraState</code>, <code>motionState</code> and forwarding control methods.</p>
+<ul>
+<li>Android uses a fused game rotation vector (rotation vector fallback) and a
+  gyroscope. iOS uses Core Motion device motion. No raw gyro integration/drift
+  accumulation is performed in the library. Devices lacking the required sensors,
+  including the iOS simulator and desktop, report UNAVAILABLE.</li>
+<li>Angles use the device's fixed portrait axes: x right, y top, z out of the screen.
+  They do not rotate with the UI or change sign with front-camera mirroring.</li>
+<li>Roll is zero upright and null within about 3 degrees of flat, where gravity
+  cannot reliably determine roll. This avoids noisy roll readings near horizontal.
+  Pitch is -90 degrees screen-up/flat, zero upright, +90 screen-down/flat.
+  Tilt from horizontal is zero flat and 90 upright.</li>
+<li>Calibration compares gravity directions. It measures pitch/roll deviation,
+  not yaw, compass heading, or the angle to an arbitrary fabric plane. A known
+  reference pose is needed for a non-horizontal subject. It does not deskew pixels.</li>
+<li>Rates are requested at 20–200 ms intervals (default 50 ms), not guaranteed by
+  the OS. Sensor accuracy depends on hardware and movement; displayed decimal
+  places are not an accuracy guarantee.</li>
+<li>Tracking automatically suspends in the background and resumes while requested.
+  stopSession/cleanup stop it. Start/stop on the main thread. Calibration survives
+  a temporary pause; clear it explicitly when changing the reference surface.</li>
+<li>Add <code>NSMotionUsageDescription</code> to the host iOS Info.plist; the sample includes it.</li>
+</ul>
+<p>Successful file capture returns optional <code>motionAtCaptureRequest</code>, containing the
+sensor sample and its age. Disabled, unavailable, stopped or older-than-250-ms
+readings produce null. This is an in-memory result, not an EXIF tag. It is sampled
+at the capture request, <strong>not synchronized to the shutter exposure</strong>; exact
+exposure-timestamp synchronization requires a further native capture-metadata API.</p>
+<h2 id="sample-and-verification">Sample and verification<a class="headerlink" href="#sample-and-verification" title="Permanent link">&para;</a></h2>
+<p>The sample Settings panel contains capability-aware ISO/shutter/focus/EV inputs,
+Apply/Auto buttons, motion Start/Stop and calibration. A live motion readout remains
+on the preview after closing Settings. Camera Type choices use enumerated hardware.</p>
+<p>Automated tests cover EV quantization, lens limits, manual/auto conflicts, missing
+hardware, gravity normalization, known angle poses, calibration, stale/out-of-order
+samples and stopped-sensor metadata. Native controls still require real-device QA:</p>
+<ol>
+<li>Capture before/after changing ISO/shutter and compare EXIF values and brightness.</li>
+<li>Test focus at infinity/near and restore auto; fixed-focus lens rejects manual.</li>
+<li>Change EV and verify quantization/brightness; manual exposure rejects nonzero EV.</li>
+<li>Switch front/back/auxiliary lenses and verify capabilities and auto reset.</li>
+<li>Rotate, add/remove analyzers and start/stop video; check restored Android controls.</li>
+<li>Verify portrait, landscape and flat motion signs; calibrate and pause/resume.</li>
+<li>Capture with tracking disabled/enabled and check snapshot presence and age.</li>
+</ol>
+<h3 id="initial-standalone-validation-2026-09-28">Initial standalone validation (2026-09-28)<a class="headerlink" href="#initial-standalone-validation-2026-09-28" title="Permanent link">&para;</a></h3>
+<p>Checked in the primary <code>Faaya/Kamera</code> checkout on <code>faaya/feature/pro-camera</code>:</p>
+<ul>
+<li><code>:cameraK:desktopTest</code>: 61 tests passed, including 8 new pro/motion tests.</li>
+<li><code>:cameraK:compileDebugKotlinAndroid</code>: passed.</li>
+<li><code>:cameraK:compileKotlinIosSimulatorArm64</code>: passed.</li>
+<li><code>:Sample:compileDebugKotlinAndroid</code>: passed.</li>
+<li><code>:Sample:compileKotlinIosSimulatorArm64</code>: passed.</li>
+<li><code>spotlessCheck</code> and <code>git diff --check</code>: passed.</li>
+</ul>
+<p>Used installed Gradle 8.14.3 and Android SDK 36; the repository's Gradle 8.11.1
+wrapper download timed out. iOS compilation is for the simulator target; no
+physical-device run, photo metadata comparison or sensor accuracy measurement
+has been performed yet. Compile/test success does not replace the device checks
+listed above.</p>
+<h3 id="faayaverse-toolchain-alignment">Faayaverse toolchain alignment<a class="headerlink" href="#faayaverse-toolchain-alignment" title="Permanent link">&para;</a></h3>
+<p>For app integration, the fork now uses Gradle 9.0.0, Kotlin 2.4.0, Compose 1.11.1
+and coroutines 1.11.0. iOS targets are ARM64 device and ARM64 simulator; Compose
+1.11.1 does not resolve Intel simulator artifacts. JVM lambda classes match the
+host app's D8 policy. Android DOCUMENTS captures skip MediaStore scanning because
+the app owns and moves these private files.</p>
+<p>Prepared unpublished coordinates are <code>io.faaya.kamera:camerak:1.2.0-faaya.1</code> and
+<code>io.faaya.kamera:analyzer_plugin:1.2.0-faaya.1</code>. Faayaverse substitutes both with
+projects from this checkout and pins the fork revision in CI. No Maven release
+has been published. The initial standalone checks above predate this alignment;
+app build results and physical-device checks are recorded in Faayaverse's
+<code>docs/pro-camera-integration.md</code>.</p>
+<p>References: <a href="https://developer.android.com/reference/androidx/camera/camera2/interop/Camera2CameraControl">Camera2CameraControl</a>,
+<a href="https://developer.apple.com/documentation/avfoundation/avcapturedevice/setexposuremodecustom(duration:iso:completionhandler:)">AVFoundation custom exposure</a>,
+<a href="https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion">Android motion sensors</a>,
+<a href="https://developer.apple.com/documentation/coremotion/cmmotionmanager">Core Motion</a>.</p>
+<h3 id="android-device-feedback-follow-up">Android device feedback follow-up<a class="headerlink" href="#android-device-feedback-follow-up" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Control timeout budgets account for the Camera2 request pipeline and previous
+  long exposures, including an auto reset after a request timeout.</li>
+<li>Android zoom respects the bound camera's reported minimum and maximum ratios,
+  including ratios below 1 when the logical camera exposes them. Auxiliary lenses
+  still depend on vendor access; this does not unlock system-only cameras.</li>
+<li>Near-flat motion tests cover roll suppression where the gravity projection is
+  too small for a stable result. Four tests cover the Android timeout budget.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2024 Kamera
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/kashif-e/Kamera" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.path", "navigation.top", "toc.follow", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": 1.0}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+    
+  </body>
+</html>
