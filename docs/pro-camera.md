@@ -36,10 +36,45 @@ The values in the example must fit the selected lens's ranges. Check
 `supportsManualFocus` before setting focusPosition. ISO and shutter are applied
 together; partially automatic ISO/shutter modes are not provided. Focus position
 is normalized: 0 infinity, 1 the nearest supported position, not a distance in metres.
-Android maps this to diopters; iOS maps it to AVFoundation's reversed lensPosition.
 EV is in stops and works only in auto exposure. Android quantizes EV to the
 hardware step and returns the quantized settings. Manual exposure requires flash
 OFF. Torch is a separate control and still requires device validation.
+
+How each setting reaches the camera:
+
+| Setting | Android (Camera2 interop) | iOS (AVFoundation) |
+| --- | --- | --- |
+| `manualExposure` | `CONTROL_AE_MODE` off, `SENSOR_SENSITIVITY`, `SENSOR_EXPOSURE_TIME` | `setExposureModeCustomWithDuration(duration, ISO)` |
+| `exposureCompensationEv` | `CONTROL_AE_EXPOSURE_COMPENSATION` in hardware steps | `setExposureTargetBias` |
+| `focusPosition` | `CONTROL_AF_MODE` off, `LENS_FOCUS_DISTANCE` = position × `LENS_INFO_MINIMUM_FOCUS_DISTANCE` | `setFocusModeLockedWithLensPosition(1 - position)` |
+
+On Android both focus values are in diopters (1/metres), so the position is linear
+in diopters and converts to a distance of 1 / (position × minimum focus distance)
+metres; 0 is infinity. The distance is only as accurate as the lens's
+`LENS_INFO_FOCUS_DISTANCE_CALIBRATION`: APPROXIMATE and CALIBRATED lenses report
+real diopters, UNCALIBRATED lenses arbitrary units. Apple documents `lensPosition`
+as not corresponding to a physical distance, so iOS positions have no distance.
+
+### Current exposure
+
+`currentExposure()` returns the ISO and shutter time the sensor is using now: what
+auto exposure chose while it runs, the manual values otherwise. Faayaverse uses it
+to start a manual ISO or shutter from auto's values, so leaving auto keeps the
+picture's brightness.
+
+- Android reads `SENSOR_SENSITIVITY` and `SENSOR_EXPOSURE_TIME` from each preview
+  frame's capture result, through a session capture callback on the Preview use
+  case. The value resets when a camera binds and is null until its first frame.
+- iOS reads the capture device's `ISO` and `exposureDuration` when called. iOS
+  reports an invalid duration before the first frame, which becomes null.
+- Desktop returns null. Missing, zero or NaN readings are null on every platform.
+
+Values are as the platform reports them. Android's `SENSOR_SENSITIVITY` excludes
+`CONTROL_POST_RAW_SENSITIVITY_BOOST`, which auto exposure may raise in dim light
+once the sensor is at its top ISO. Manual exposure does not apply that boost, so
+the same ISO and shutter set by hand can look darker: about one stop indoors at
+ISO 6400 on a OnePlus CPH2467. Some devices may also report an ISO outside
+`isoRange`; clamp before applying.
 
 `applyProCameraSettings` suspends until the native control completion arrives.
 Android budgets five seconds plus the larger of the requested and pending shutter
